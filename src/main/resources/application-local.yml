@@ -1,0 +1,15 @@
+# compose.yaml 의 MySQL 은 spring-boot-docker-compose 가 자동으로 연결해줌.
+# docker 없이 직접 MySQL 을 띄웠다면 아래 주석을 풀어서 사용.
+#spring:
+#  datasource:
+#    url: jdbc:mysql://localhost:3306/careerlog
+#    username: careerlog
+#    password: careerlog
+
+spring:
+  jpa:
+    show-sql: true
+
+logging:
+  level:
+    org.hibernate.SQL: debug
