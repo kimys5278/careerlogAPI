@@ -4,10 +4,10 @@
 
 ## 스택
 - Java 21, Spring Boot 4.2, Gradle (Kotlin DSL)
-- Spring Web MVC, Spring Data JPA, Flyway, MySQL 8.4
+- Spring Web MVC, MyBatis, Flyway, MariaDB 11.4
 - Spring Security + OAuth2 Client (GitHub 로그인 · JWT 예정)
 - springdoc-openapi (Swagger UI), Actuator
-- 테스트: JUnit 5 + Testcontainers(MySQL)
+- 테스트: JUnit 5 + Testcontainers(MariaDB)
 
 ## 로컬 실행
 Docker Desktop 을 켠 상태에서:
@@ -16,17 +16,27 @@ Docker Desktop 을 켠 상태에서:
 ./gradlew bootRun
 ```
 
-`spring-boot-docker-compose` 가 `compose.yaml` 의 MySQL 을 자동으로 띄우고 연결한다.
+`spring-boot-docker-compose` 가 `compose.yaml` 의 MariaDB 를 자동으로 띄우고 연결한다.
 
 - 헬스 체크: http://localhost:8080/api/ping
 - Swagger: http://localhost:8080/swagger-ui.html
 - Actuator: http://localhost:8080/actuator/health
 
+## DB 접속 (DataGrip, DBeaver 등)
+- host `localhost` / port **3307** / db `careerlog` / user·password `careerlog`
+
+## MyBatis 규칙
+- Mapper 인터페이스: 각 도메인 패키지 (`com.careerlog.user.UserMapper`)
+- Mapper XML: `src/main/resources/mapper/<도메인>/<이름>Mapper.xml`
+- 컬럼 `snake_case` → 필드 `camelCase` 자동 매핑
+- `created_at` / `updated_at` 은 DB 기본값으로 관리
+- 스키마 변경은 Flyway 마이그레이션(`db/migration/V{n}__설명.sql`)으로만
+
 ## 테스트
 ```bash
 ./gradlew test
 ```
-Testcontainers 가 MySQL 컨테이너를 띄우므로 Docker 가 실행 중이어야 한다.
+Testcontainers 가 MariaDB 컨테이너를 띄우므로 Docker 가 실행 중이어야 한다.
 
 ## 패키지 구조
 ```

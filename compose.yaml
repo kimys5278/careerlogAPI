@@ -1,22 +1,22 @@
-# 로컬 개발용 MySQL
+# 로컬 개발용 MariaDB
 # ./gradlew bootRun 하면 Spring Boot 가 자동으로 docker compose up 해줌
 services:
-  mysql:
-    image: mysql:8.4
+  mariadb:
+    image: mariadb:11.4
     environment:
-      MYSQL_DATABASE: careerlog
-      MYSQL_USER: careerlog
-      MYSQL_PASSWORD: careerlog
-      MYSQL_ROOT_PASSWORD: root
+      MARIADB_DATABASE: careerlog
+      MARIADB_USER: careerlog
+      MARIADB_PASSWORD: careerlog
+      MARIADB_ROOT_PASSWORD: root
       TZ: Asia/Seoul
     ports:
-      # 로컬에 MySQL 이 이미 3306 을 쓰고 있을 수 있어 3307 로 노출
+      # 로컬에 DB 가 이미 3306 을 쓰고 있을 수 있어 3307 로 노출
       - "3307:3306"
     command:
       - --character-set-server=utf8mb4
       - --collation-server=utf8mb4_unicode_ci
     volumes:
-      - mysql-data:/var/lib/mysql
+      - mariadb-data:/var/lib/mysql
 
 volumes:
-  mysql-data:
+  mariadb-data:
