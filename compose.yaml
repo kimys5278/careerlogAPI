@@ -10,7 +10,8 @@ services:
       MYSQL_ROOT_PASSWORD: root
       TZ: Asia/Seoul
     ports:
-      - "3306:3306"
+      # 로컬에 MySQL 이 이미 3306 을 쓰고 있을 수 있어 3307 로 노출
+      - "3307:3306"
     command:
       - --character-set-server=utf8mb4
       - --collation-server=utf8mb4_unicode_ci

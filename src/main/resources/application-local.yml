@@ -2,7 +2,7 @@
 # docker 없이 직접 MySQL 을 띄웠다면 아래 주석을 풀어서 사용.
 #spring:
 #  datasource:
-#    url: jdbc:mysql://localhost:3306/careerlog
+#    url: jdbc:mysql://localhost:3307/careerlog
 #    username: careerlog
 #    password: careerlog
 
