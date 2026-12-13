@@ -22,6 +22,9 @@ Docker Desktop 을 켠 상태에서:
 - Swagger: http://localhost:8080/swagger-ui.html
 - Actuator: http://localhost:8080/actuator/health
 
+## DB 구조
+테이블 설계와 화면별 사용 테이블은 [docs/ERD.md](docs/ERD.md) 참고.
+
 ## DB 접속 (DataGrip, DBeaver 등)
 - host `localhost` / port **3307** / db `careerlog` / user·password `careerlog`
 
