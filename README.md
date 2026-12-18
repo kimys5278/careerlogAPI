@@ -3,7 +3,7 @@
 매일 업무를 기록하고, 쌓인 기록과 GitHub PR로 이력서 초안을 만드는 **커리어로그**의 API 서버.
 
 ## 스택
-- Java 21, Spring Boot 4.2, Gradle (Kotlin DSL)
+- Java 21, Spring Boot 4.2, Gradle (Groovy DSL)
 - Spring Web MVC, MyBatis, Flyway, MariaDB 11.4
 - Spring Security + OAuth2 Client (GitHub 로그인 · JWT 예정)
 - springdoc-openapi (Swagger UI), Actuator
